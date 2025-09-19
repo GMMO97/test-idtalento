@@ -210,6 +210,65 @@ const openai = new OpenAI({
 - Recomendaciones de formación
 - Formato descargable
 
+## 🚀 Deployment
+
+### EasyPanel Deployment
+
+#### Método 1: Deploy desde GitHub (Recomendado)
+1. **Conectar repositorio en EasyPanel**:
+   - Crear nueva aplicación en EasyPanel
+   - Conectar con GitHub: `https://github.com/GMMO97/test-idtalento.git`
+   - Seleccionar rama `main`
+
+2. **Configurar variables de entorno**:
+   ```env
+   NODE_ENV=production
+   OPENAI_API_KEY=tu-api-key-aqui
+   PORT=3000
+   ```
+
+3. **Configuración de build**:
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - Port: `3000`
+
+#### Método 2: Deploy con Docker
+1. **Usar Dockerfile incluido**:
+   ```bash
+   # EasyPanel detectará automáticamente el Dockerfile
+   # O usar docker-compose.yml para configuración completa
+   ```
+
+2. **Variables de entorno requeridas**:
+   - `OPENAI_API_KEY`: Tu API Key de OpenAI
+   - `NODE_ENV`: `production`
+   - `PORT`: `3000` (o el puerto que asigne EasyPanel)
+
+#### Método 3: Deploy Manual
+1. **Subir archivos**:
+   - Comprimir proyecto (sin `node_modules`)
+   - Subir a EasyPanel via FTP/SFTP
+
+2. **Comandos de instalación**:
+   ```bash
+   npm install --production
+   npm start
+   ```
+
+### Variables de Producción
+```env
+NODE_ENV=production
+OPENAI_API_KEY=sk-proj-tu-api-key-completa
+PORT=3000
+```
+
+### Otras Opciones de Despliegue
+- **EasyPanel**: Configuración Docker incluida ✅
+- **Heroku**: Compatible con Node.js
+- **Vercel**: Compatible con Node.js
+- **Railway**: Deploy directo desde GitHub
+- **Local**: Desarrollo y testing
+
 ## Soporte
 Para soporte técnico o modificaciones, contactar al equipo de desarrollo de iD Talento.
 
