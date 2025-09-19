@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Agentes WhatsApp - iD Talento</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="Logo.webp" alt="iD Talento" class="logo">
+                <!-- <h1>Evaluación Agentes WhatsApp</h1> -->
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0% Completado</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Pantalla de Inicio -->
+            <div class="screen active" id="startScreen">
+                <div class="welcome-card">
+                    <!-- <div class="welcome-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div> -->
+                    <h2>Sistema de Evaluación para Agentes</h2>
+                    <p class="welcome-description">
+                        Este sistema evaluará sus competencias en cuatro áreas clave para la atención 
+                        al cliente a través de WhatsApp, siguiendo los estándares de calidad de iD Talento.
+                    </p>
+                    
+                    <!-- <div class="test-overview">
+                        <h3>Pruebas a realizar:</h3>
+                        <div class="test-list">
+                            <div class="test-item">
+                                <div class="test-number">1</div>
+                                <div class="test-info">
+                                    <h4>Escritura Rápida y Correcta</h4>
+                                    <p>≥45 WPM, ≥85% precisión (25%)</p>
+                                </div>
+                            </div>
+                            <div class="test-item">
+                                <div class="test-number">2</div>
+                                <div class="test-info">
+                                    <h4>Multitarea</h4>
+                                    <p>Gestión 3-4 chats, >80% resolución (20%)</p>
+                                </div>
+                            </div>
+                            <div class="test-item">
+                                <div class="test-number">3</div>
+                                <div class="test-info">
+                                    <h4>Resolución y Autonomía</h4>
+                                    <p>Respuestas completas y coherentes (35%)</p>
+                                </div>
+                            </div>
+                            <div class="test-item">
+                                <div class="test-number">4</div>
+                                <div class="test-info">
+                                    <h4>Comprensión Lectora</h4>
+                                    <p>≥80% aciertos en casos prácticos (20%)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <form class="candidate-form" id="candidateForm">
+                        <div class="form-group">
+                            <label for="candidateName">Nombre completo:</label>
+                            <input type="text" id="candidateName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="candidateEmail">Correo electrónico:</label>
+                            <input type="email" id="candidateEmail" required>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-play"></i>
+                            Comenzar Evaluación
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Test 1: Escritura Rápida -->
+            <div class="screen" id="test1Screen">
+                <div class="test-card">
+                    <div class="test-header">
+                        <h2><i class="fas fa-keyboard"></i> Test 1: Escritura Rápida y Correcta</h2>
+                        <p>Escriba el siguiente texto lo más rápido y preciso posible</p>
+                    </div>
+                    
+                    <div class="typing-stats">
+                        <div class="stat">
+                            <span class="stat-label">WPM:</span>
+                            <span class="stat-value" id="wpmCounter">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Precisión:</span>
+                            <span class="stat-value" id="accuracyCounter">100%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Tiempo:</span>
+                            <span class="stat-value" id="timeCounter">0:00</span>
+                        </div>
+                    </div>
+
+                    <div class="typing-test">
+                        <div class="reference-text" id="referenceText">
+                            Buenos días, entiendo su preocupación respecto al retraso en su pedido. He revisado el estado de su solicitud y puedo confirmar que su producto se encuentra en proceso de empaque en nuestro centro de distribución. El envío se realizará hoy mismo y recibirá el número de seguimiento por correo electrónico. Lamentamos cualquier inconveniente causado y agradecemos su paciencia. ¿Hay algo más en lo que pueda ayudarle?
+                        </div>
+                        <textarea 
+                            class="typing-input" 
+                            id="typingInput" 
+                            placeholder="Comience a escribir aquí..."
+                            disabled
+                        ></textarea>
+                    </div>
+
+                    <div class="test-controls">
+                        <button class="btn-secondary" id="startTypingBtn">
+                            <i class="fas fa-play"></i>
+                            Comenzar Test
+                        </button>
+                        <button class="btn-primary" id="finishTest1Btn" style="display: none;">
+                            <i class="fas fa-check"></i>
+                            Finalizar Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test 2: Multitarea -->
+            <div class="screen" id="test2Screen">
+                <div class="test-card">
+                    <div class="test-header">
+                        <h2><i class="fas fa-comments"></i> Test 2: Multitarea</h2>
+                        <p>Gestione simultáneamente 4 conversaciones de WhatsApp. Tiempo límite: 10 minutos</p>
+                    </div>
+
+                    <div class="multitask-stats">
+                        <div class="stat">
+                            <span class="stat-label">Tiempo restante:</span>
+                            <span class="stat-value" id="multitaskTimer">10:00</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Chats resueltos:</span>
+                            <span class="stat-value" id="resolvedChats">0/4</span>
+                        </div>
+                    </div>
+
+                    <div class="whatsapp-interface">
+                        <div class="chat-list">
+                            <div class="chat-item active" data-chat="1">
+                                <div class="chat-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="chat-info">
+                                    <h4>María González</h4>
+                                    <p>Problema con facturación</p>
+                                </div>
+                                <div class="chat-status" id="status1">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="chat-item" data-chat="2">
+                                <div class="chat-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="chat-info">
+                                    <h4>Carlos Rodríguez</h4>
+                                    <p>Consulta sobre producto</p>
+                                </div>
+                                <div class="chat-status" id="status2">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="chat-item" data-chat="3">
+                                <div class="chat-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="chat-info">
+                                    <h4>Ana Martínez</h4>
+                                    <p>Cambio de dirección</p>
+                                </div>
+                                <div class="chat-status" id="status3">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="chat-item" data-chat="4">
+                                <div class="chat-avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="chat-info">
+                                    <h4>Luis Fernández</h4>
+                                    <p>Devolución de producto</p>
+                                </div>
+                                <div class="chat-status" id="status4">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-window">
+                            <div class="chat-header">
+                                <div class="chat-header-info">
+                                    <h3 id="currentChatName">María González</h3>
+                                    <span id="currentChatStatus">En línea</span>
+                                </div>
+                            </div>
+                            
+                            <div class="chat-messages" id="chatMessages">
+                                <!-- Los mensajes se cargarán dinámicamente -->
+                            </div>
+
+                            <div class="chat-input-container">
+                                <input type="text" class="chat-input" id="chatInput" placeholder="Escribe un mensaje...">
+                                <button class="send-btn" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                                <button class="resolve-btn" id="resolveBtn">
+                                    <i class="fas fa-check-circle"></i>
+                                    Resolver
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="test-controls">
+                        <button class="btn-secondary" id="startMultitaskBtn">
+                            <i class="fas fa-play"></i>
+                            Comenzar Test
+                        </button>
+                        <button class="btn-primary" id="finishTest2Btn" style="display: none;">
+                            <i class="fas fa-check"></i>
+                            Finalizar Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test 3: Resolución y Autonomía -->
+            <div class="screen" id="test3Screen">
+                <div class="test-card">
+                    <div class="test-header">
+                        <h2><i class="fas fa-lightbulb"></i> Test 3: Resolución y Autonomía</h2>
+                        <p>Responda a los siguientes escenarios de manera completa y coherente</p>
+                    </div>
+
+                    <div class="scenarios-container" id="scenariosContainer">
+                        <!-- Los escenarios se cargarán dinámicamente -->
+                    </div>
+
+                    <div class="test-controls">
+                        <button class="btn-primary" id="finishTest3Btn">
+                            <i class="fas fa-check"></i>
+                            Finalizar Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test 4: Comprensión Lectora -->
+            <div class="screen" id="test4Screen">
+                <div class="test-card">
+                    <div class="test-header">
+                        <h2><i class="fas fa-book-open"></i> Test 4: Comprensión Lectora</h2>
+                        <p>Lea cuidadosamente cada caso y seleccione la respuesta correcta</p>
+                    </div>
+
+                    <div class="reading-questions" id="readingQuestions">
+                        <!-- Las preguntas se cargarán dinámicamente -->
+                    </div>
+
+                    <div class="test-controls">
+                        <button class="btn-primary" id="finishTest4Btn">
+                            <i class="fas fa-check"></i>
+                            Finalizar Evaluación
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantalla de Resultados -->
+            <div class="screen" id="resultsScreen">
+                <div class="results-card">
+                    <div class="results-header">
+                        <div class="results-icon" id="resultsIcon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h2>Evaluación Completada</h2>
+                        <div class="final-score" id="finalScore">
+                            <span class="score-value">0</span>
+                            <span class="score-label">Puntuación Final</span>
+                        </div>
+                        <div class="classification" id="classification">PENDIENTE</div>
+                    </div>
+
+                    <div class="results-breakdown" id="resultsBreakdown">
+                        <!-- Los resultados detallados se cargarán dinámicamente -->
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn-primary" id="downloadReportBtn">
+                            <i class="fas fa-download"></i>
+                            Descargar Informe
+                        </button>
+                        <button class="btn-secondary" id="newEvaluationBtn">
+                            <i class="fas fa-redo"></i>
+                            Nueva Evaluación
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Procesando evaluación...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

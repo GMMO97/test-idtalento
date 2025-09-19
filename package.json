@@ -1,0 +1,30 @@
+{
+  "name": "whatsapp-agent-evaluation",
+  "version": "1.0.0",
+  "description": "Sistema de evaluación para agentes de WhatsApp - iD Talento",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jspdf": "^2.5.2",
+    "openai": "^4.104.0",
+    "puppeteer": "^21.11.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "whatsapp",
+    "evaluation",
+    "agents",
+    "assessment"
+  ],
+  "author": "iD Talento",
+  "license": "MIT"
+}
